@@ -1,0 +1,29 @@
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  check:
+    desc: "Lint and test Go code"
+    cmds:
+      - task: lint
+      - task: test
+
+  format:
+    desc: "Format Go code"
+    cmds:
+      - golangci-lint fmt
+
+  lint:
+    desc: "Verify the lint configuration and lint Go code"
+    cmds:
+      - golangci-lint config verify
+      - golangci-lint run ./...
+
+  test:
+    desc: "Run Go tests"
+    cmds:
+      - go test ./...
