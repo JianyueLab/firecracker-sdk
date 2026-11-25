@@ -27,3 +27,11 @@ tasks:
     desc: "Run Go tests"
     cmds:
       - go test ./...
+
+  test:integration:
+    desc: "Check a local Firecracker v1.18.0 instance without modifying it"
+    platforms: [linux]
+    requires:
+      vars: [FIRECRACKER_SOCKET]
+    cmds:
+      - go test -tags=integration -run '^TestFirecrackerIntegration$' -count=1 -v ./...
